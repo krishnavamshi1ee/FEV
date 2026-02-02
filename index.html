@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Valentine?</title>
+
+  <style>
+
+ .button-area {
+  position: relative;
+  width: 220px;
+  height: 80px;
+  margin: 30px auto 0;
+}
+
+.button-area .yes {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+#escapeNo {
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ffb6c1, #ffe6f0);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .page {
+      display: none;
+      position: relative;
+      z-index: 2;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    h1 {
+      color: #d6336c;
+      font-size: 2rem;
+    }
+
+    button {
+      padding: 12px 26px;
+      font-size: 18px;
+      margin: 10px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+    }
+
+    .yes {
+      background-color: #ff4d88;
+      color: white;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .no {
+      background-color: #ccc;
+    }
+
+    #escapeNo {
+      position: absolute;
+    }
+
+    /* 💕 Floating Hearts */
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      transform: rotate(45deg);
+      animation: floatUp 6s linear infinite;
+      opacity: 0.6;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      top: -10px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: -10px;
+      top: 0;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(100vh) rotate(45deg);
+      }
+      to {
+        transform: translateY(-10vh) rotate(45deg);
+      }
+    }
+
+    /* 🎉 Confetti */
+    .confetti {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background-color: red;
+      opacity: 0.9;
+      animation: confettiFall 2s linear forwards;
+    }
+
+    @keyframes confettiFall {
+      0% {
+        transform: translateY(0) rotate(0);
+      }
+      100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<audio id="popSound">
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_8b0d2a0f3e.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_23b7c54b88.mp3" type="audio/mpeg">
+</audio>
+
+
+<!-- 🎵 Background Music -->
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_23b7c54b88.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <h1>Will you be my Valentine? 💖</h1>
+  <button class="yes" onclick="startExperience('final')">Yes</button>
+  <button class="no" onclick="startExperience('page2')">No</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <h1>Please reconsider Akshayaaaa🥹<br>Will you be my Valentine?</h1>
+  <button class="yes" onclick="goYes('final')">Yes</button>
+  <button class="no" onclick="goTo('page3')">No</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+  <h1>Please consider to be my Valentine 😡</h1>
+  <button class="yes" onclick="goYes('final')">Yes</button>
+  <button class="no" onclick="goTo('page4')">No</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+  <h1>neku chocolate konistha papaa plzz reconsider 👉🏻👈🏻🥹<br>Will you be my Valentine?</h1>
+  <button class="yes" onclick="goYes('final')">Yes</button>
+  <button class="no" onclick="goTo('page5')">No</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="page5">
+  <h1>Balsindha 😒😒…Please reconsider<br>Will you be my Valentine?</h1>
+  <button class="yes" onclick="goYes('final')">Yes</button>
+  <button class="no" onclick="goTo('page6')">No</button>
+</div>
+
+<!-- PAGE 6 -->
+<div class="page" id="page6">
+  <h1>nek dhandam pedthane ….Please reconsider🥹<br>Will you be my Valentine?</h1>
+  <button class="yes" onclick="goYes('final')">Yes</button>
+  <button class="no" onclick="goTo('page7')">No</button>
+</div>
+
+
+<!-- PAGE 7 -->
+<div class="page" id="page7">
+  <h1>Please be my Valentine 💘</h1>
+
+  <div class="button-area">
+    <button class="yes" onclick="goYes('final')">Yes</button>
+    <button class="no" id="escapeNo">No</button>
+  </div>
+</div>
+
+<!-- FINAL PAGE -->
+<div class="page" id="final">
+  <h1>Awwww… choo chweet of you … Thank you papaa🥹❤️</h1>
+</div>
+
+<script>
+  let musicStarted = false;
+
+  function startExperience(page) {
+    if (!musicStarted) {
+      document.getElementById('bgMusic').play();
+      musicStarted = true;
+    }
+    goTo(page);
+  }
+
+  function goYes(page) {
+    confettiBurst(120);
+    goTo(page);
+
+    if (page === 'final') {
+      setTimeout(() => confettiBurst(200), 300);
+    }
+  }
+
+  function goTo(pageId) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+
+    if (pageId === 'page4') setupEscapeNo();
+  }
+
+
+  function playPop() {
+  const pop = document.getElementById("popSound");
+  pop.currentTime = 0;
+  pop.play();
+}
+
+
+  document.addEventListener("click", function (e) {
+    if (e.target.tagName === "BUTTON") {
+      playPop();
+    }
+  });
+
+  
+
+  function setupEscapeNo() {
+    const noBtn = document.getElementById('escapeNo');
+
+    noBtn.onmouseenter = () => {
+      const x = Math.random() * 80 - 40; // small horizontal dodge
+      const y = Math.random() * 30 - 15; // small vertical dodge
+
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    };
+  }
+
+
+
+  /* 💕 Floating Hearts */
+  function createHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 7000);
+  }
+  setInterval(createHeart, 400);
+
+  /* 🎉 Confetti Burst */
+  function confettiBurst(count) {
+    for (let i = 0; i < count; i++) {
+      const confetti = document.createElement('div');
+      confetti.className = 'confetti';
+      confetti.style.left = Math.random() * 100 + 'vw';
+      confetti.style.backgroundColor =
+        ['#ff4d88', '#ffd166', '#06d6a0', '#118ab2'][Math.floor(Math.random() * 4)];
+      confetti.style.animationDuration = (Math.random() + 1.5) + 's';
+      document.body.appendChild(confetti);
+      setTimeout(() => confetti.remove(), 2000);
+    }
+  }
+</script>
+
+</body>
+</html>
